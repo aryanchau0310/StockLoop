@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Workspace | StockLoop</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="auth-layout">
+
+    <section class="auth-visual">
+        <a href="login.html" class="brand">
+            <span class="brand-mark">S</span>
+            <span>stockloop<span style="color:var(--lime)">.</span></span>
+        </a>
+
+        <div class="visual-content">
+            <div class="eyebrow">
+                <span class="live-dot"></span>
+                ONE NETWORK. MORE POSSIBILITIES.
+            </div>
+
+            <h1>
+                Your stock<br>
+                has a <span>next life.</span>
+            </h1>
+
+            <p>
+                Join a smarter local commerce network. Find the right buyers,
+                discover available stock, and make every unit count.
+            </p>
+
+            <div class="visual-art">
+                <div class="art-card main">
+                    <div class="art-label">Your next opportunity</div>
+                    <div class="art-value">↗ CONNECT</div>
+                    <div style="color:rgba(255,255,255,.6);font-size:10px;margin-top:10px">
+                        Local shops. Shared value.
+                    </div>
+                </div>
+
+                <div class="art-card side">
+                    <div class="art-label">The mission</div>
+                    <div class="art-value">ZERO</div>
+                    <div style="color:rgba(255,255,255,.6);font-size:10px;margin-top:8px">
+                        Waste less. Recover more.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="visual-footer">
+            EVERY UNIT HAS VALUE · EVERY SHOP HAS POTENTIAL
+        </div>
+    </section>
+
+    <main class="auth-panel">
+        <div class="auth-box">
+
+            <a href="login.html" class="brand mobile-brand">
+                <span class="brand-mark">S</span>
+                <span>stockloop<span style="color:var(--forest)">.</span></span>
+            </a>
+
+            <div class="form-kicker">GET STARTED IN MINUTES</div>
+            <h2>Make your move.</h2>
+            <p class="form-subtitle">
+                Create your shop workspace and join the StockLoop network.
+            </p>
+
+            <div id="registerMessage" class="form-message"></div>
+
+            <form id="registerForm">
+
+                <div class="form-group">
+                    <label>I'm joining as</label>
+
+                    <div class="role-picker">
+
+                        <div class="role-option">
+                            <input type="radio" name="role" id="sellerRole"
+                                   value="SELLER" checked>
+                            <label for="sellerRole">
+                                <strong>Seller ↗</strong>
+                                <small>Rescue surplus inventory</small>
+                            </label>
+                        </div>
+
+                        <div class="role-option">
+                            <input type="radio" name="role" id="buyerRole"
+                                   value="BUYER">
+                            <label for="buyerRole">
+                                <strong>Buyer ↗</strong>
+                                <small>Discover stock & deals</small>
+                            </label>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="name">Your full name</label>
+                    <input class="form-control" type="text" id="name"
+                           placeholder="e.g. Aryan Chaudhary" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Business email</label>
+                    <input class="form-control" type="email" id="email"
+                           placeholder="you@yourshop.com"
+                           autocomplete="email" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone">Phone number</label>
+                        <input class="form-control" type="tel" id="phone"
+                               placeholder="10-digit number"
+                               maxlength="10" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="input-wrap">
+                            <input class="form-control" type="password"
+                                   id="password" placeholder="Min. 8 characters"
+                                   minlength="8" required>
+                            <button type="button" class="password-toggle"
+                                    onclick="togglePassword('password', this)">
+                                SHOW
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="shopName">Shop / business name</label>
+                    <input class="form-control" type="text" id="shopName"
+                           placeholder="e.g. Green Basket" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Shop address</label>
+                    <input class="form-control" type="text" id="address"
+                           placeholder="Area, city, landmark" required>
+                </div>
+
+                <button type="submit" class="primary-btn" id="registerButton">
+                    Create my workspace →
+                </button>
+
+            </form>
+
+            <div class="auth-switch">
+                Already part of StockLoop?
+                <a href="login.html">Sign in</a>
+            </div>
+
+        </div>
+    </main>
+
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

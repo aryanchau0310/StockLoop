@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockLoop | Admin Control Center</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-page">
+
+<div class="admin-layout">
+
+    <aside class="admin-sidebar">
+        <a href="admin.html" class="admin-brand">
+            <span class="admin-logo">S</span>
+            <span>stockloop<span class="admin-dot">.</span></span>
+        </a>
+
+        <div class="admin-nav-label">PLATFORM CONTROL</div>
+        <nav class="admin-nav">
+            <a class="active" href="#overview">◈ Overview</a>
+            <a href="#users">♙ Users</a>
+            <a href="#shops">⌂ Shops</a>
+            <a href="#inventory">▤ Inventory</a>
+            <a href="#activity">↗ Transactions</a>
+        </nav>
+
+        <div class="admin-sidebar-bottom">
+            <div class="admin-profile">
+                <div class="admin-avatar">A</div>
+                <div>
+                    <strong id="adminName">Administrator</strong>
+                    <small>PLATFORM ADMIN</small>
+                </div>
+            </div>
+            <button onclick="StockLoop.logout()">↪ Sign out</button>
+        </div>
+    </aside>
+
+    <main class="admin-main">
+
+        <header class="admin-topbar">
+            <div>
+                <span class="admin-eyebrow">STOCKLOOP / PLATFORM MANAGEMENT</span>
+                <h2>Control center</h2>
+            </div>
+            <div class="admin-top-actions">
+                <span class="admin-live"><i></i> SYSTEM OVERVIEW</span>
+                <button onclick="loadAdminDashboard()">↻ Refresh</button>
+            </div>
+        </header>
+
+        <div class="admin-content" id="overview">
+
+            <section class="admin-hero">
+                <div>
+                    <span class="admin-hero-tag">ADMINISTRATOR ACCESS / 01</span>
+                    <h1>One network.<br><span>Less waste.</span></h1>
+                    <p>
+                        Monitor the StockLoop ecosystem, track commerce activity,
+                        and measure the impact of surplus inventory rescue.
+                    </p>
+                </div>
+                <div class="admin-hero-symbol">
+                    <div class="admin-orbit orbit-one"></div>
+                    <div class="admin-orbit orbit-two"></div>
+                    <div class="admin-orbit-center">S</div>
+                </div>
+            </section>
+
+            <section class="admin-section">
+                <div class="admin-heading">
+                    <div>
+                        <span class="admin-eyebrow">LIVE PLATFORM METRICS</span>
+                        <h2>Network at a glance</h2>
+                    </div>
+                </div>
+
+                <div class="admin-stats">
+                    <article class="admin-stat">
+                        <span>TOTAL USERS</span>
+                        <strong id="totalUsers">—</strong>
+                        <small>Registered accounts</small>
+                    </article>
+                    <article class="admin-stat admin-stat-lime">
+                        <span>SELLERS</span>
+                        <strong id="totalSellers">—</strong>
+                        <small>Supply-side participants</small>
+                    </article>
+                    <article class="admin-stat">
+                        <span>BUYERS</span>
+                        <strong id="totalBuyers">—</strong>
+                        <small>Demand-side participants</small>
+                    </article>
+                    <article class="admin-stat">
+                        <span>SHOPS</span>
+                        <strong id="totalShops">—</strong>
+                        <small>Connected local businesses</small>
+                    </article>
+                    <article class="admin-stat">
+                        <span>PRODUCTS</span>
+                        <strong id="totalProducts">—</strong>
+                        <small>Product catalogue</small>
+                    </article>
+                    <article class="admin-stat admin-stat-lime">
+                        <span>COMPLETED TRANSFERS</span>
+                        <strong id="totalTransfers">—</strong>
+                        <small>Successful rescue transactions</small>
+                    </article>
+                </div>
+            </section>
+
+            <section class="admin-section" id="users">
+                <div class="admin-heading">
+                    <div>
+                        <span class="admin-eyebrow">NETWORK PARTICIPANTS</span>
+                        <h2>Registered users</h2>
+                    </div>
+                </div>
+                <div class="admin-table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>USER</th>
+                                <th>EMAIL</th>
+                                <th>ROLE</th>
+                                <th>STATUS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminUsersBody">
+                            <tr><td colspan="4">Waiting for platform data...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="admin-section" id="shops">
+                <div class="admin-heading">
+                    <div>
+                        <span class="admin-eyebrow">LOCAL COMMERCE NETWORK</span>
+                        <h2>Connected shops</h2>
+                    </div>
+                </div>
+                <div class="admin-table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>SHOP</th>
+                                <th>OWNER</th>
+                                <th>CITY</th>
+                                <th>CONTACT</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminShopsBody">
+                            <tr><td colspan="4">Waiting for platform data...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="admin-section" id="inventory">
+                <div class="admin-heading">
+                    <div>
+                        <span class="admin-eyebrow">SUPPLY NETWORK</span>
+                        <h2>Inventory overview</h2>
+                    </div>
+                </div>
+                <div class="admin-table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>PRODUCT</th>
+                                <th>SHOP</th>
+                                <th>QUANTITY</th>
+                                <th>SURPLUS</th>
+                                <th>CONDITION</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminInventoryBody">
+                            <tr><td colspan="5">Waiting for platform data...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="admin-section" id="activity">
+                <div class="admin-heading">
+                    <div>
+                        <span class="admin-eyebrow">COMMERCE ACTIVITY</span>
+                        <h2>Recent transfers</h2>
+                    </div>
+                </div>
+                <div class="admin-table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>TRANSFER</th>
+                                <th>SELLER</th>
+                                <th>BUYER</th>
+                                <th>QUANTITY</th>
+                                <th>VALUE</th>
+                                <th>STATUS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminTransfersBody">
+                            <tr><td colspan="6">Waiting for platform data...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <footer class="admin-footer">
+                STOCKLOOP © 2026
+                <span>INTELLIGENCE FOR A MORE CIRCULAR COMMERCE NETWORK.</span>
+            </footer>
+        </div>
+    </main>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

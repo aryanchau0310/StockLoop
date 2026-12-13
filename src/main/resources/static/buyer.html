@@ -1,0 +1,321 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockLoop | Buyer Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/buyer.css">
+</head>
+
+<body class="buyer-page">
+
+<div class="buyer-layout">
+
+    <aside class="buyer-sidebar">
+        <a href="buyer.html" class="buyer-brand">
+            <span class="buyer-brand-icon">S</span>
+            <span>stockloop<span class="brand-dot">.</span></span>
+        </a>
+
+        <div class="buyer-sidebar-label">WORKSPACE</div>
+
+        <nav class="buyer-nav">
+            <a href="#overview" class="active">◈ Overview</a>
+            <a href="#matches">⌕ Discover Surplus</a>
+            <a href="#demands">▤ My Demands</a>
+            <a href="#offers">⇄ My Offers</a>
+            <a href="#transfers">↗ Transfers</a>
+        </nav>
+
+        <div class="buyer-sidebar-bottom">
+            <div class="buyer-profile">
+                <div class="buyer-avatar">D</div>
+                <div>
+                    <strong id="buyerProfileName">Buyer</strong>
+                    <small>BUYER ACCOUNT</small>
+                </div>
+            </div>
+
+            <button class="buyer-logout" onclick="StockLoop.logout()">
+                ↪ Sign out
+            </button>
+        </div>
+    </aside>
+
+    <main class="buyer-main">
+
+        <header class="buyer-topbar">
+            <div>
+                <span class="buyer-eyebrow">LOCAL COMMERCE NETWORK / BUYER</span>
+                <h2>Buyer workspace</h2>
+            </div>
+
+            <div class="buyer-top-actions">
+                <span class="buyer-live"><i></i> NETWORK LIVE</span>
+                <button class="buyer-refresh" onclick="loadBuyerDashboard()">↻ Refresh</button>
+            </div>
+        </header>
+
+        <section class="buyer-content" id="overview">
+
+            <div class="buyer-hero">
+                <div class="buyer-hero-content">
+                    <span class="buyer-tag">SMART PROCUREMENT / 01</span>
+                    <h1>Find value.<br><span>Rescue surplus.</span></h1>
+                    <p>
+                        Discover quality surplus inventory from nearby shops.
+                        Turn excess stock into smarter procurement.
+                    </p>
+
+                    <button onclick="document.getElementById('demands').scrollIntoView({behavior:'smooth'})">
+                        Create a demand <span>↗</span>
+                    </button>
+                </div>
+
+                <div class="buyer-hero-graphic">
+                    <div class="buyer-circle buyer-circle-one"></div>
+                    <div class="buyer-circle buyer-circle-two"></div>
+                    <div class="buyer-hero-center">
+                        <span>STOCK</span>
+                        <strong>↔</strong>
+                        <span>VALUE</span>
+                    </div>
+                    <div class="buyer-floating-label">LESS WASTE<br>MORE VALUE</div>
+                </div>
+            </div>
+
+            <div class="buyer-section-heading">
+                <div>
+                    <span class="buyer-eyebrow">YOUR PROCUREMENT SNAPSHOT</span>
+                    <h2>Network overview</h2>
+                </div>
+            </div>
+
+            <div class="buyer-stats">
+                <div class="buyer-stat-card">
+                    <span>ACTIVE DEMANDS</span>
+                    <strong id="totalDemands">0</strong>
+                    <small>Products you're looking for</small>
+                </div>
+
+                <div class="buyer-stat-card buyer-stat-highlight">
+                    <span>SMART MATCHES</span>
+                    <strong id="totalMatches">0</strong>
+                    <small>Potential rescue opportunities</small>
+                </div>
+
+                <div class="buyer-stat-card">
+                    <span>OFFERS SENT</span>
+                    <strong id="totalOffers">0</strong>
+                    <small>Negotiations in progress</small>
+                </div>
+
+                <div class="buyer-stat-card">
+                    <span>TRANSFERS</span>
+                    <strong id="totalTransfers">0</strong>
+                    <small>Procurement transactions</small>
+                </div>
+            </div>
+
+            <section class="buyer-section" id="matches">
+                <div class="buyer-section-heading">
+                    <div>
+                        <span class="buyer-eyebrow">AI-ASSISTED DISCOVERY</span>
+                        <h2>Surplus opportunities</h2>
+                        <p>Products matched with your procurement requirements.</p>
+                    </div>
+
+                    <button class="buyer-primary-btn" onclick="generateBuyerMatches()">
+                        ↻ Find matches
+                    </button>
+                </div>
+
+                <div class="buyer-match-grid" id="buyerMatchList">
+                    <div class="buyer-empty">Loading surplus opportunities...</div>
+                </div>
+            </section>
+
+            <section class="buyer-section" id="demands">
+                <div class="buyer-section-heading">
+                    <div>
+                        <span class="buyer-eyebrow">PROCUREMENT MANAGEMENT</span>
+                        <h2>My demands</h2>
+                        <p>Track the products and quantities your shop needs.</p>
+                    </div>
+
+                    <button class="buyer-primary-btn" onclick="openDemandModal()">
+                        + Add demand
+                    </button>
+                </div>
+
+                <div class="buyer-table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>PRODUCT</th>
+                                <th>QUANTITY</th>
+                                <th>MAX PRICE</th>
+                                <th>STATUS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="demandTableBody">
+                            <tr><td colspan="4">Loading demands...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="buyer-section" id="offers">
+                <div class="buyer-section-heading">
+                    <div>
+                        <span class="buyer-eyebrow">NEGOTIATIONS</span>
+                        <h2>My offers</h2>
+                        <p>Monitor offers sent to surplus inventory sellers.</p>
+                    </div>
+                </div>
+
+                <div class="buyer-table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>OFFER ID</th>
+                                <th>SELLER</th>
+                                <th>QUANTITY</th>
+                                <th>UNIT PRICE</th>
+                                <th>TOTAL</th>
+                                <th>STATUS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="offersTableBody">
+                            <tr><td colspan="6">Loading offers...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="buyer-section" id="transfers">
+                <div class="buyer-section-heading">
+                    <div>
+                        <span class="buyer-eyebrow">TRANSACTION TRACKING</span>
+                        <h2>My transfers</h2>
+                        <p>Follow your accepted procurement transactions.</p>
+                    </div>
+                </div>
+
+                <div class="buyer-table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>TRANSFER</th>
+                                <th>SELLER</th>
+                                <th>QUANTITY</th>
+                                <th>VALUE</th>
+                                <th>STATUS</th>
+                                <th>CONFIRMATION</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transfersTableBody">
+                            <tr><td colspan="6">Loading transfers...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <footer class="buyer-footer">
+                STOCKLOOP © 2026 <span>BUILDING A ZERO-WASTE COMMERCE NETWORK.</span>
+            </footer>
+
+        </section>
+    </main>
+</div>
+
+<!-- ADD DEMAND MODAL -->
+
+<div class="buyer-modal" id="demandModal">
+    <div class="buyer-modal-card">
+        <div class="buyer-modal-header">
+            <div>
+                <span class="buyer-eyebrow">PROCUREMENT REQUEST</span>
+                <h2>Create demand</h2>
+            </div>
+            <button type="button" onclick="closeDemandModal()">×</button>
+        </div>
+
+        <form id="demandForm">
+            <label>Product ID</label>
+            <input type="number" name="productId" min="1" required>
+
+            <label>Required quantity</label>
+            <input type="number" name="requiredQuantity" min="1" required>
+
+            <label>Maximum price per unit (₹)</label>
+            <input type="number" name="maxPrice" min="0.01" step="0.01" required>
+
+            <button type="submit" class="buyer-primary-btn buyer-submit">
+                Publish demand ↗
+            </button>
+
+            <p id="demandMessage"></p>
+        </form>
+    </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/buyer.js"></script>
+
+<script>
+    const buyer = StockLoop.getUser();
+    if (buyer && buyer.name) {
+        document.getElementById("buyerProfileName").textContent = buyer.name;
+    }
+
+    function openDemandModal() {
+        document.getElementById("demandModal").style.display = "flex";
+    }
+
+    function closeDemandModal() {
+        document.getElementById("demandModal").style.display = "none";
+    }
+
+    document.getElementById("demandForm").addEventListener("submit", async function(e) {
+        e.preventDefault();
+
+        const form = new FormData(this);
+
+        const payload = {
+            productId: Number(form.get("productId")),
+            requiredQuantity: Number(form.get("requiredQuantity")),
+            maxPrice: Number(form.get("maxPrice"))
+        };
+
+        const message = document.getElementById("demandMessage");
+
+        try {
+            await StockLoop.request("/api/demand", {
+                method: "POST",
+                body: JSON.stringify(payload)
+            });
+
+            message.textContent = "Demand published successfully.";
+            message.style.color = "green";
+
+            this.reset();
+
+            if (typeof loadDemands === "function") {
+                await loadDemands();
+            }
+
+            closeDemandModal();
+
+        } catch (error) {
+            message.textContent = error.message;
+            message.style.color = "red";
+        }
+    });
+</script>
+
+</body>
+</html>

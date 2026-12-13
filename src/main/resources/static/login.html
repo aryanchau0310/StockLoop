@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | StockLoop</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="auth-layout">
+
+    <section class="auth-visual">
+        <a href="login.html" class="brand">
+            <span class="brand-mark">S</span>
+            <span>stockloop<span style="color:var(--lime)">.</span></span>
+        </a>
+
+        <div class="visual-content">
+            <div class="eyebrow">
+                <span class="live-dot"></span>
+                LOCAL COMMERCE, REIMAGINED
+            </div>
+
+            <h1>
+                Less waste.<br>
+                More <span>worth.</span><br>
+                Better business.
+            </h1>
+
+            <p>
+                The intelligence network helping local shops turn surplus
+                inventory into new opportunities. Connect supply with demand,
+                before value goes to waste.
+            </p>
+
+            <div class="visual-art">
+                <div class="art-card main">
+                    <div class="art-label">Value rescued</div>
+                    <div class="art-value">₹24,850</div>
+                    <div class="art-bars">
+                        <i></i><i></i><i></i><i></i><i></i><i></i>
+                    </div>
+                </div>
+
+                <div class="art-card side">
+                    <div class="art-label">Stock intelligence</div>
+                    <div class="art-value">LIVE <span style="font-size:12px">↗</span></div>
+                    <div style="color:rgba(255,255,255,.6);font-size:10px;margin-top:8px">
+                        Surplus meets demand.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="visual-footer">
+            BUILT FOR LOCAL SHOPS · POWERED BY INTELLIGENCE
+        </div>
+    </section>
+
+    <main class="auth-panel">
+        <div class="auth-box">
+
+            <a href="login.html" class="brand mobile-brand">
+                <span class="brand-mark">S</span>
+                <span>stockloop<span style="color:var(--forest)">.</span></span>
+            </a>
+
+            <div class="form-kicker">YOUR BUSINESS, IN SYNC</div>
+            <h2>Welcome back.</h2>
+            <p class="form-subtitle">
+                Sign in to your StockLoop workspace and pick up where you left off.
+            </p>
+
+            <div id="loginMessage" class="form-message"></div>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+                    <label for="email">Email address</label>
+                    <input
+                        class="form-control"
+                        type="email"
+                        id="email"
+                        placeholder="you@yourshop.com"
+                        autocomplete="email"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-wrap">
+                        <input
+                            class="form-control"
+                            type="password"
+                            id="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required>
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            onclick="togglePassword('password', this)">
+                            SHOW
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="primary-btn" id="loginButton">
+                    Enter StockLoop →
+                </button>
+
+            </form>
+
+            <div class="auth-switch">
+                New to StockLoop?
+                <a href="register.html">Create your workspace</a>
+            </div>
+
+            <div class="demo-note">
+                <strong>Demo access</strong><br>
+                Use your registered Seller or Buyer account to explore the platform.
+                Admin access is provisioned separately.
+            </div>
+
+        </div>
+    </main>
+
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>
